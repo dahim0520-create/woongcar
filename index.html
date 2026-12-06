@@ -74,7 +74,7 @@ select,input[type=search],input[type=number]{width:100%;min-height:48px;border:1
 /* 출고 후기 */
 .rv{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 64px)/5);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 8px}
 .rv::-webkit-scrollbar{display:none}
-.rv button{scroll-snap-align:start;padding:0;border:0;border-radius:16px;overflow:hidden;aspect-ratio:9/16;background:var(--soft);cursor:zoom-in;position:relative;box-shadow:0 1px 3px rgba(15,27,45,.08)}
+.rv button{scroll-snap-align:start;padding:0;border:0;border-radius:16px;overflow:hidden;aspect-ratio:3/4;background:#111;cursor:zoom-in;position:relative;box-shadow:0 1px 3px rgba(15,27,45,.08)}
 .rv img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
 .rv button:hover img{transform:scale(1.03)}
 .rv button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
@@ -262,7 +262,7 @@ body{font-size:15px}
 .tool .cnt{margin-left:0;width:100%;order:-1}
 .pcard{padding:20px}
 .steps{grid-template-columns:1fr;row-gap:28px}
-.rv{grid-auto-columns:min(42vw,180px);gap:10px;margin:0 calc(-1 * max(4vw,16px));padding-left:max(4vw,16px);padding-right:max(4vw,16px);scroll-padding-left:max(4vw,16px)}
+.rv{grid-auto-columns:min(44vw,200px);gap:10px;margin:0 calc(-1 * max(4vw,16px));padding-left:max(4vw,16px);padding-right:max(4vw,16px);scroll-padding-left:max(4vw,16px)}
 .rv button{border-radius:12px}
 .map{min-height:260px;border-radius:16px}
 .addr{padding:20px}
@@ -521,7 +521,7 @@ dlg.addEventListener('click',e=>{if(e.target===dlg){close();return}const t=e.tar
 (async()=>{const rv=$('#rv');let L=[];try{L=await (await fetch('cust.json')).json()}catch{}
  if(!L.length){$('#review').hidden=true;return}
  $('#rvc').textContent='출고 사진 '+L.length+'장';
- rv.innerHTML=L.map((s,i)=>`<button type="button" data-i="${i}" aria-label="출고 후기 사진 ${i+1} 크게 보기"><img src="${esc(s)}" alt="웅카 고객 출고 사진 ${i+1}" loading="lazy" decoding="async" width="540" height="960"></button>`).join('');
+ rv.innerHTML=L.map((s,i)=>`<button type="button" data-i="${i}" aria-label="출고 후기 사진 ${i+1} 크게 보기"><img src="${esc(s)}" alt="웅카 고객 출고 사진 ${i+1}" loading="lazy" decoding="async"></button>`).join('');
  const navV=()=>{$('#review .rn.p').disabled=rv.scrollLeft<8;$('#review .rn.n').disabled=rv.scrollLeft+rv.clientWidth>=rv.scrollWidth-8};
  rv.addEventListener('scroll',navV,{passive:true});addEventListener('resize',navV);navV();
  $$('#review .rn').forEach(b=>b.addEventListener('click',()=>rv.scrollBy({left:Number(b.dataset.d)*rv.clientWidth*.9,behavior:'smooth'})));
